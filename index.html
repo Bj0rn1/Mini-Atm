@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Mini ATM</title>
+	<link rel="stylesheet" href="Home.css" />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="Home.design.css" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+</head>
+<body>
+
+	<!-- Header -->
+	<header class="header">
+		<input type="checkbox" id="toggler" />
+		<label for="toggler" class="fas fa-bars"></label>
+		<img src="miniatmlogo-01.png" alt="MiniATM logo">
+		<nav class="navbar">
+			<a href="Home.html">Home</a>
+			<a href="#about">About</a>
+			<a href="#review">Review</a>
+			<a href="#contact">Contact</a>
+		</nav>
+		<div class="icons">
+			<a href="#" class="fas fa-heart"></a>
+			<a href="#" class="fas fa-shopping-cart"></a>
+			<a href="login.html" class="fas fa-user"></a>
+		</div>
+		</header>
+
+
+
+
+	<!-- Main Content -->
+	<main class="main-content">
+
+		<!-- Left Panel -->
+		<aside class="left-panel">
+			<div class="card-info">
+				<h2>Your Cards</h2>
+				<div class="card">
+						<div id="cardsList">
+							<div class="card-item">
+								<p>Visa **** 1234</p>
+								<p>Balance: $4,520.75</p>
+							</div>
+						</div>
+						<button class="addCard" id="addCard">+ Add Card</button>
+				</div>
+			</div>
+			<div class="map-section">
+				<h2>Nearby ATMs</h2>
+				<iframe
+					src="https://www.google.com/maps/embed/v1/search?key=YOUR_API_KEY&q=ATM"
+					width="100%"
+					height="250"
+					style="border:0;"
+					allowfullscreen
+					loading="lazy">
+				</iframe>
+			</div>
+		</aside>
+
+		<!-- ATM Interface -->
+		<section class="atm-container">
+			<h1>Mini <span>ATM</span></h1>
+			 <div class="balance-display">
+										<p>Balance: <span id="balance">$0.00</span></p>
+								</div>
+
+								<input 
+										type="number" 
+										id="amountInput" 
+										placeholder="Enter amount"
+										class="amount-input"
+										min="0"
+										step="0.01"
+								>
+
+								<div class="button-group">
+										<button class="btn btn-primary" id="depositBtn">Deposit</button>
+										<button class="btn btn-primary" id="withdrawBtn">Withdraw</button>
+										<button class="btn btn-primary btn-transactions" id="transactionsBtn">
+												Transactions <span class="dropdown-icon">▼</span>
+										</button>
+								</div>
+
+								<button class="btn-logout" id="logoutBtn">Logout</button>
+
+								<div class="transactions-panel" id="transactionsPanel">
+										<h3>Transaction History</h3>
+										<div class="transactions-list" id="transactionsList">
+												<p class="no-transactions">No transactions yet</p>
+										</div>
+								</div>
+						</div>
+				</div>
+		</div>
+
+
+		</section>
+
+	<!-- Card Modal Overlay -->
+	<div id="cardOverlay" class="overlay" style="display:none"></div>
+	<div id="cardModal" class="card-modal" style="display:none;">
+		<h3>Add New Card</h3>
+		<form id="cardForm">
+			<label for="brand">Card Brand</label>
+			<input id="brand" name="brand" placeholder="Visa, MasterCard, Amex" />
+
+			<label for="number">Card Number</label>
+			<input id="number" name="number" inputmode="numeric" placeholder="4242 4242 4242 4242" />
+
+			<div class="grid">
+				<div>
+					<label for="expiry">Expiry</label>
+					<input id="expiry" name="expiry" placeholder="MM/YY" />
+				</div>
+				<div>
+					<label for="cvv">CVV</label>
+					<input id="cvv" name="cvv" inputmode="numeric" placeholder="123" />
+				</div>
+			</div>
+
+			<label for="holder">Cardholder Name</label>
+			<input id="holder" name="holder" placeholder="Full name" />
+
+			<div class="actions">
+				<button type="button" id="cardClose" class="btn-close">Cancel</button>
+				<button type="submit" class="btn-save">Save Card</button>
+			</div>
+		</form>
+	</div>
+
+	</main>
+
+	<!-- About / Slideshow -->
+	<section class="about" id="about" >
+		<div class="slideshow-container">
+
+			<h1>About Us</h1>
+
+			<div class="mySlides fade">
+				<div class="numbertext">1 / 3</div>
+				<img src="first slide.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover" alt="Secure banking" />
+				<div class="text">MiniATM offers a simple and secure way to check your account balance, recent transactions, withdrawals, and transfers—anytime, from any device.</div>
+			</div>
+			<div class="mySlides fade">
+				<div class="numbertext">2 / 3</div>
+				<img src="second slide.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover" alt="Track transactions" />
+				<div class="text">Stay in control of your finances with instant updates. MiniATM shows your transfer and withdrawal history in real-time.</div>
+			</div>
+
+			<div class="mySlides fade">
+				<div class="numbertext">3 / 3</div>
+				<img src="third slide.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover" alt="Mobile banking" />
+				<div class="text">MiniATM is fully digital — no physical machine required. Access your banking services anytime, anywhere with complete convenience.</div>
+			</div>
+
+			<a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+			<a class="next" onclick="plusSlides(1)">&#10095;</a>
+		</div>
+
+		<div style="text-align:center;margin-top:30px">
+			<span class="dot" onclick="currentSlide(1)"></span>
+			<span class="dot" onclick="currentSlide(2)"></span>
+			<span class="dot" onclick="currentSlide(3)"></span>
+		</div>
+	</section>
+
+	<!--  MiniITM Trusted Reviews -->
+<section class="review" id="reviwe">
+	<h2 class="reviews-title">Trusted by MiniITM Users Worldwide</h2>
+	<p class="reviews-subtitle">Fast transfers, secure payments, and complete control over your balance & transactions.</p>
+
+	<div class="reviews-container">
+
+		<div class="review-card">
+			<div class="stars">★★★★★</div>
+			<p class="review-text">
+				MiniITM makes it incredibly easy to check my balance and track every transaction.
+				Transfers are fast and I always feel secure using it.
+			</p>
+			<h3 class="review-name">— Daniel Roberts</h3>
+			<span class="review-role">Verified User</span>
+		</div>
+
+		<div class="review-card">
+			<div class="stars">★★★★★</div>
+			<p class="review-text">
+				As someone who sends money regularly, MiniITM is perfect.
+				Clean interface, accurate transaction history, and great speed.
+			</p>
+			<h3 class="review-name">— Sophia Martinez</h3>
+			<span class="review-role">Account Holder</span>
+		</div>
+
+		<div class="review-card">
+			<div class="stars">★★★★★</div>
+			<p class="review-text">
+				I love how secure MiniITM feels. My card details are protected and I can monitor
+				everything in one place. Highly recommended!
+			</p>
+			<h3 class="review-name">— James Anderson</h3>
+			<span class="review-role">Verified User</span>
+		</div>
+
+		<div class="review-card">
+			<div class="stars">★★★★☆</div>
+			<p class="review-text">
+				Excellent platform for managing card balance and transfers.
+				Simple to use, responsive and reliable every time.
+			</p>
+			<h3 class="review-name">— Olivia Wilson</h3>
+			<span class="review-role">MiniATM Member</span>
+		</div>
+    
+		<div class="review-card">
+			<div class="stars">★★★★★</div>
+			<p class="review-text">
+				MiniITM makes it incredibly easy to check my balance and track every transaction.
+				Transfers are fast and I always feel secure using it.
+			</p>
+			<h3 class="review-name">— Daniel Roberts</h3>
+			<span class="review-role">Verified User</span>
+		</div>
+
+				<div class="review-card">
+			<div class="stars">★★★★★</div>
+			<p class="review-text">
+			 MiniITM makes it remarkably easy to monitor and manage my savings.
+			</p>
+			<h3 class="review-name">— Bjorni Myslimi</h3>
+			<span class="review-role">Verified User</span>
+		</div>
+
+</section>
+
+
+	<!-- JS Script -->
+	<script src="Java.js"></script>
+
+<footer class="contact" id="contact">
+	<div class="footer-row">
+		<div class="footer-section">
+			<h3>Support</h3>
+			<ul>
+				<li><a href="#">Help Center</a></li>
+				<li><a href="#">Privacy Policy</a></li>
+				<li><a href="#">Terms of Service</a></li>
+			</ul>
+		</div>
+
+		<div class="footer-section">
+			<h3>Follow Us</h3>
+			<div class="social-links">
+				<a href="https://facebook.com/yourprofile" target="_blank" class="text-light mx-2"><i class="bi bi-facebook"></i></a>
+				<a href="https://instagram.com/yourprofile" target="_blank" class="text-light mx-2"><i class="bi bi-instagram"></i></a>
+				<a href="https://twitter.com/yourprofile" target="_blank" class="text-light mx-2"><i class="bi bi-twitter-x"></i></a>
+			</div>
+		</div>
+
+		<div class="footer-section">
+			<h3>Contact</h3>
+			<p>Email: support@miniatm.com</p>
+			<p>Phone: +355 67 751 6116</p>
+		</div>
+	</div>
+
+	<div class="footer-bottom">
+		© 2025 MiniATM. All rights reserved.
+	</div>
+</footer>
+
+
+</body>
+</html>
